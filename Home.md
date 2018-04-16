@@ -20,3 +20,17 @@ List comprehension has 3 major parts: the temporary variable, the iterable and c
 ## Min/max with lambda keys
 Python's inbuilt min and max functions are extremely useful for handling numbers, but you may not want to use the numbers at face value- such as maybe applying a trigonometric function to them, or you might not be dealing with numbers at all, such as wanting to find the shortest string in a list of strings. This can be done by using the key parameter, which takes in a function that you can use to manipulate the data to some numeric form. The prototype is key=lambda \<variableName\>: \<some one line function\>. This function _should_ manipulate <variableName> in some meaningful way, but `min(lst,key=lambda x: "hey again")`, however redundant, is also valid syntax. I did `shortestWord = min(mostMatching, key=lambda x: len(x))`, where mostMatching is a string list. My \<variableName\> was x, and my lambda function turns a string into a number representing it's length, so the function finds the shortest word.
 
+## Generators
+When using "help" in python, I saw a lot of keywords that I didn't usually interact with. One I thought was interesting was 'yield', which makes a function into a generator that can be called like an iterator in for loops etc. This does not apply too much to my rhyming function, but I want to prompt 'Type a rhyme...' the first time and 'Type a rhyme AGAIN...' any subsequent times. I can do this with a generator, yielding inputs with the input string prompt I want. I could call it once, go and do some other code, then call it again in the same loop and it would still remember it's place. I used it like this: 
+
+```
+def generator(length: int)->None:
+
+    '''prompt user to enter words to rhyme, and call find_rhyming_words on their input'''
+
+    yield find_rhyming_words(input('Type a word to rhyme: '),length)
+
+    while True: 
+
+        yield find_rhyming_words(input('Type a word to rhyme again: '),length)
+```
